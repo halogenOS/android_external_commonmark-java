@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: The halogenOS Project
+// SPDX-License-Identifier: BSD-2-Clause
+
+package {
+    default_applicable_licenses: ["external_commonmark_java_license"],
+}
+
+license {
+    name: "external_commonmark_java_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-BSD-2-Clause",
+    ],
+    license_text: [
+        "LICENSE.txt",
+    ],
+}
+
+java_library_static {
+    name: "commonmark-java",
+    srcs: ["commonmark/src/main/java/**/*.java"],
+    exclude_srcs: ["commonmark/src/main/java/module-info.java"],
+    java_resource_dirs: ["commonmark/src/main/resources"],
+    sdk_version: "current",
+    java_version: "11",
+    host_supported: true,
+    visibility: ["//visibility:public"],
+}
